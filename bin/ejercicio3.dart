@@ -1,108 +1,78 @@
 import 'dart:io';
-import 'package:ejercicio3/ejercicio3.dart' as ejercicio3;
-
-
-class ShoppingActions{
-  
-
-
-  double getArea(double radio){
-    double area = pi * (radio * radio);
-    return area;
-  }
-
-  double getVelocity(double distance, double time){
-    double velocity = distance / time;
-    return velocity;
-  }
-
-  void getMenorOMayor(int age1){
-    if(age1 >= 18){
-      print("Es mayor de edad");
-    }else{
-      print("Es menor de edad");
-    }
-  }
-}
 
 void main(List<String> arguments) {
-  var optionApp = 1;
-  Mathexercises math1 = Mathexercises();
+  List<Map<String, dynamic>> productos = [];
+  
+  print("--- INGRESO DE PRODUCTOS ---");
+  for (int i = 0; i < 3; i++) {
+    print("\n--- Producto ${i + 1} ---");
+    
+    stdout.write("Ingrese el nombre del producto: ");
+    String nombre = stdin.readLineSync() ?? 'Sin nombre';
 
-    while(optionApp != 4){
-      print("Bienvenido al programa mate-gunther, por favor, ingrese la opción de su interes");
-      print("1. Calcular área \n2. Calcular velocidad \n3. Ver si eres mayor de edad \n4. Salir");
-      optionApp = int.parse(stdin.readLineSync()!);
+    stdout.write("Ingrese la cantidad en existencia: ");
+    int existencia = 0;
+    try {
+      existencia = int.parse(stdin.readLineSync()!);
+    } catch (e) {
+      print("Valor de existencia inválido.");
+    }
+    
+    stdout.write("Ingrese el precio del producto: ");
+    double precio = 0.0;
+    try {
+      precio = double.parse(stdin.readLineSync()!);
+    } catch (e) {
+      print("Valor de precio inválido.");
+    }
 
-      switch(optionApp){
-        case 1:
-          var optionContinuar = 1;
+    Map<String, dynamic> producto = {
+      'nombre': nombre,
+      'existencia': existencia,
+      'precio': precio
+    };
 
-          while(optionContinuar == 1){
-            print("Bienvenido al programa para calcular el área de un circulo");
-            stdout.write("Por favor, ingrese el radio del circulo: ");
+    productos.add(producto);
+  }
 
-            try{
-              double? radio = double.parse(stdin.readLineSync()!);
-              double area = math1.getArea(radio);
 
-              stdout.write("El área del circulo es: $area \n");
-            }catch(e){
-              print("Valor invalido");
-            }
+  print("\n\n--- LISTA COMPLETA DE PRODUCTOS ---");
+  for (int i = 0; i < productos.length; i++) {
+    print("Producto ${i + 1}:");
+    print("  Nombre: ${productos[i]['nombre']}");
+    print("  Existencia: ${productos[i]['existencia']} unidades");
+    print("  Precio: \$${productos[i]['precio']}");
+    print("---------------------------------");
+  }
 
-            stdout.write("¿Desea seguir calculando? (1: SI, 2: NO)");
-            optionContinuar = int.parse(stdin.readLineSync()!);
-          }
 
-        case 2:
-          var optionContinuar = 1;
+  print("\n--- CÁLCULO DE PROMEDIO DE PRECIOS ---");
+  double sumaTotalPrecios = 0.0;
+  int contador = 0;
+  while (contador < productos.length) {
+    sumaTotalPrecios += productos[contador]['precio'];
+    contador++;
+  }
 
-          while(optionContinuar == 1){
-            print("Bienvenido al programa para calcular la velocidad");
-            stdout.write("Por favor, ingrese la distancia recorrida: ");
+  double promedio = sumaTotalPrecios / productos.length;
+  // .toStringAsFixed(2) para mostrar solo 2 decimales
+  print("El promedio de precios de los ${productos.length} productos es: \$${promedio.toStringAsFixed(2)}");
 
-            try{
-              
-              double distance = double.parse(stdin.readLineSync()!);
 
-              stdout.write("Por favor, ingrese el tiempo que duro: ");
-
-              double time = double.parse(stdin.readLineSync()!);
-              double velocity = math1.getVelocity(distance, time);
-              stdout.write("La velocidad fue de $velocity \n");
-            }catch(e){
-              print("Valor invalido, intentelo de nuevo");
-            }
-
-            print("¿Desea seguir calculando? (1:SI, 2: NO): ");
-            optionContinuar = int.parse(stdin.readLineSync()!);
-          }
-
-        case 3:
-          var optionContinuar = 1;
-
-          while(optionContinuar == 1){
-            print("Bienvenido al programa para ver si eres mayor o menor de edad");
-            stdout.write("Por favor, ingrese su edad: ");
-
-            try{
-              int age = int.parse(stdin.readLineSync()!);
-              math1.getMenorOMayor(age);
-            }catch(e){
-              print("Valor invalido, intentelo de nuevo");
-            }
-
-            print("¿Desea seguir ingresando edades? (1:SI, 2: NO): ");
-            optionContinuar = int.parse(stdin.readLineSync()!);
-          }
-
-        case 4:
-          print("Gracias por usar el programa!");
-          exit(0);
-
-        default:
-          print("Valor no valido, vuelva a ingresar por favor");
+  print("\n--- BÚSQUEDA DEL PRODUCTO MÁS CARO ---");
+  if (productos.isNotEmpty) {
+    Map<String, dynamic> productoMasCaro = productos[0];
+    
+    for (var producto in productos) {
+      if (producto['precio'] > productoMasCaro['precio']) {
+        productoMasCaro = producto;
       }
     }
+    
+    print("El producto más caro es:");
+    print("  Nombre: ${productoMasCaro['nombre']}");
+    print("  Precio: \$${productoMasCaro['precio']}");
+  } else {
+    print("No hay productos en la lista.");
+  }
 }
